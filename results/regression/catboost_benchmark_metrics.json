@@ -1,0 +1,15 @@
+{
+  "partition": "test",
+  "metrics": {
+    "MAE": 13.413505384990742,
+    "MSE": 443.05253519703075,
+    "RMSE": 21.048813154119422,
+    "R2": 0.7249191500275254
+  },
+  "model_sha256": "acc3ebee8f3def3db5c4e71db480c4570128680030e78e54046cf1b95ac33e17",
+  "provenance": {
+    "records_sha256": "bca948024d1f24bd19791ad2096d5ec73bc52361435f68f0666d4f0b37d078c7",
+    "assignments_sha256": "ec9e27a55b210e7958c6d0e5d0cf47c398bb68d42c459672f0f2059d6a4b391f",
+    "metadata_sha256": "a0e00d0f5412d369acb9cd98b735de48c4181817f2629d01621db4bdd865b7c2"
+  }
+}

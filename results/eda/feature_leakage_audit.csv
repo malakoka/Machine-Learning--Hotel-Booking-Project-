@@ -1,0 +1,32 @@
+source_column,meaning,decision,reason
+IsCanceled,"Final cancellation indicator: 1 canceled, 0 otherwise",Exclude from supervised inputs,Classification target; excluded from all task inputs and cluster selection.
+LeadTime,Days between booking creation and planned arrival,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+ArrivalDateYear,Planned arrival year,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+ArrivalDateMonth,Planned arrival month name,Derive cyclic calendar fields,Respect calendar wrap-around without treating names as ordered numbers.
+ArrivalDateWeekNumber,Planned arrival week number,Exclude from supervised inputs,Redundant calendar encoding; use cyclic month/weekday and year.
+ArrivalDateDayOfMonth,Planned arrival day of month,Derive cyclic calendar fields,Respect calendar wrap-around without treating names as ordered numbers.
+StaysInWeekendNights,Booked/stayed weekend nights,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+StaysInWeekNights,Booked/stayed weekday nights,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Adults,Adult guest count,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Children,Child guest count,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Babies,Baby guest count,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Meal,Meal package code,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Country,Country of origin; may only be confirmed at check-in,Exclude from supervised inputs,"Retained for EDA, omitted from conservative early inputs: article warns nationality may be learned at check-in."
+MarketSegment,Booking market segment,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+DistributionChannel,Booking distribution channel,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+IsRepeatedGuest,Guest profile existed before this booking,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+PreviousCancellations,Earlier canceled bookings linked to the guest,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+PreviousBookingsNotCanceled,Earlier non-canceled bookings linked to the guest,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+ReservedRoomType,Reserved room-type code,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+AssignedRoomType,Assigned room-type code,Exclude from supervised inputs,Operational assignment can change after reservation; omitted conservatively.
+BookingChanges,Amendments accumulated before check-in/cancellation,Exclude from supervised inputs,Cumulative later amendments are not known at booking creation.
+DepositType,Deposit category engineered from payment transactions,Exclude from supervised inputs,Payment-derived category can incorporate later payments and stay cost; omitted.
+Agent,Travel-agency code; NULL means no agency applies,Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+Company,Booking/paying company code; NULL means not applicable,Derive HasCompany; omit raw company ID,Preserve applicability while avoiding sparse company-specific codes.
+DaysInWaitingList,Waiting time until booking confirmation,Exclude from supervised inputs,Eventual waiting duration is unavailable at initial booking request.
+CustomerType,"Contract, group, transient, or transient-party booking",Admit under early-input assumption,Recorded booking attribute/history; creation-time snapshot is not available to verify this assumption.
+ADR,Recorded average daily rate; not total booking revenue,Exclude from supervised inputs,Regression target; excluded from both supervised inputs and outcome-free clustering.
+RequiredCarParkingSpaces,Requested parking spaces,Exclude from supervised inputs,Requests can change; CSV does not establish a creation-time value.
+TotalOfSpecialRequests,Recorded number of special requests,Exclude from supervised inputs,Request count can change; CSV does not establish a creation-time value.
+ReservationStatus,Final reservation status,Exclude from supervised inputs,Final outcome directly reveals cancellation.
+ReservationStatusDate,Date the final reservation status was set,Exclude from supervised inputs,Final-outcome timing; not an early booking input.

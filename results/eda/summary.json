@@ -1,0 +1,222 @@
+{
+  "generated_cairo": "2026-12-17T21:29:54+02:00",
+  "source_url": "https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv",
+  "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/",
+  "source_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "source_rows": 79330,
+  "source_columns": 31,
+  "rows_retained": 79330,
+  "rows_quarantined": 0,
+  "duplicates_extra": 25902,
+  "duplicate_group_members": 31748,
+  "raw_token_counts": {
+    "IsCanceled": 0,
+    "LeadTime": 0,
+    "ArrivalDateYear": 0,
+    "ArrivalDateMonth": 0,
+    "ArrivalDateWeekNumber": 0,
+    "ArrivalDateDayOfMonth": 0,
+    "StaysInWeekendNights": 0,
+    "StaysInWeekNights": 0,
+    "Adults": 0,
+    "Children": 4,
+    "Babies": 0,
+    "Meal": 0,
+    "Country": 24,
+    "MarketSegment": 0,
+    "DistributionChannel": 0,
+    "IsRepeatedGuest": 0,
+    "PreviousCancellations": 0,
+    "PreviousBookingsNotCanceled": 0,
+    "ReservedRoomType": 0,
+    "AssignedRoomType": 0,
+    "BookingChanges": 0,
+    "DepositType": 0,
+    "Agent": 8131,
+    "Company": 75641,
+    "DaysInWaitingList": 0,
+    "CustomerType": 0,
+    "ADR": 0,
+    "RequiredCarParkingSpaces": 0,
+    "TotalOfSpecialRequests": 0,
+    "ReservationStatus": 0,
+    "ReservationStatusDate": 0
+  },
+  "true_unknown_counts": {
+    "IsCanceled": 0,
+    "LeadTime": 0,
+    "ArrivalDateYear": 0,
+    "ArrivalDateMonth": 0,
+    "ArrivalDateWeekNumber": 0,
+    "ArrivalDateDayOfMonth": 0,
+    "StaysInWeekendNights": 0,
+    "StaysInWeekNights": 0,
+    "Adults": 0,
+    "Children": 4,
+    "Babies": 0,
+    "Meal": 0,
+    "Country": 24,
+    "MarketSegment": 0,
+    "DistributionChannel": 0,
+    "IsRepeatedGuest": 0,
+    "PreviousCancellations": 0,
+    "PreviousBookingsNotCanceled": 0,
+    "ReservedRoomType": 0,
+    "AssignedRoomType": 0,
+    "BookingChanges": 0,
+    "DepositType": 0,
+    "Agent": 0,
+    "Company": 0,
+    "DaysInWaitingList": 0,
+    "CustomerType": 0,
+    "ADR": 0,
+    "RequiredCarParkingSpaces": 0,
+    "TotalOfSpecialRequests": 0,
+    "ReservationStatus": 0,
+    "ReservationStatusDate": 0
+  },
+  "flag_counts_source": {
+    "invalid_negative_count": 0,
+    "invalid_fractional_count": 0,
+    "invalid_binary": 0,
+    "invalid_arrival_date": 0,
+    "invalid_required_numeric": 0,
+    "invalid_nonfinite": 0,
+    "invalid_negative_adr": 0,
+    "review_zero_nights": 331,
+    "review_zero_guests": 167,
+    "review_zero_adr": 1208,
+    "review_adr_above_1000": 1,
+    "review_babies_above_2": 2
+  },
+  "split": {
+    "source_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+    "pandas_version": "3.1.0",
+    "seed": 42,
+    "target_group_fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "grouping": "identical admitted supervised feature vectors; targets and final outcomes excluded",
+    "chronological": false,
+    "rows": {
+      "train": 55930,
+      "validation": 11887,
+      "test": 11513
+    },
+    "groups": {
+      "train": 33198,
+      "validation": 7115,
+      "test": 7115
+    },
+    "assignments_sha256": "ec9e27a55b210e7958c6d0e5d0cf47c398bb68d42c459672f0f2059d6a4b391f"
+  },
+  "train": {
+    "rows": 55930,
+    "canceled": 23349,
+    "cancellation_rate": 0.4174682639013052,
+    "adr_mean": 104.90144770248524,
+    "adr_median": 99.0,
+    "adr_max": 5400.0,
+    "lead_mean": 110.99363490076882,
+    "lead_median": 75.0,
+    "children_median": 0.0,
+    "missing_children": 4,
+    "missing_country": 20
+  },
+  "artifacts": [
+    {
+      "name": "classification_unscaled",
+      "fitted_rows": 55930,
+      "encoded_columns": 124,
+      "matrix_format": "CSR sparse",
+      "children_training_median": 0.0,
+      "train_nonzero_fraction": 0.11654545139950283
+    },
+    {
+      "name": "classification_scaled",
+      "fitted_rows": 55930,
+      "encoded_columns": 124,
+      "matrix_format": "CSR sparse",
+      "children_training_median": 0.0,
+      "train_nonzero_fraction": 0.1522232571820767
+    },
+    {
+      "name": "regression_unscaled",
+      "fitted_rows": 55930,
+      "encoded_columns": 124,
+      "matrix_format": "CSR sparse",
+      "children_training_median": 0.0,
+      "train_nonzero_fraction": 0.11654545139950283
+    },
+    {
+      "name": "regression_scaled",
+      "fitted_rows": 55930,
+      "encoded_columns": 124,
+      "matrix_format": "CSR sparse",
+      "children_training_median": 0.0,
+      "train_nonzero_fraction": 0.1522232571820767
+    },
+    {
+      "name": "clustering_scaled",
+      "fitted_rows": 55930,
+      "encoded_columns": 33,
+      "matrix_format": "CSR sparse",
+      "children_training_median": 0.0,
+      "train_nonzero_fraction": 0.33405284744458713
+    }
+  ],
+  "checks": [
+    {
+      "check": "classification_unscaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",
+      "result": "PASS"
+    },
+    {
+      "check": "classification_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",
+      "result": "PASS"
+    },
+    {
+      "check": "regression_unscaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",
+      "result": "PASS"
+    },
+    {
+      "check": "regression_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",
+      "result": "PASS"
+    },
+    {
+      "check": "clustering_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",
+      "result": "PASS"
+    },
+    {
+      "check": "All admissible-input groups disjoint across train/validation/test",
+      "result": "PASS"
+    },
+    {
+      "check": "Pipeline can be cloned and fitted inside a CV fold",
+      "result": "PASS"
+    },
+    {
+      "check": "Original H2 SHA-256 unchanged after execution",
+      "result": "PASS"
+    }
+  ],
+  "versions": {
+    "python": "3.14.0",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "paper_discrepancy": "Local PreviousCancellations maximum is 21; article Table 7 reports 32. Provenance caveat, not repaired by inventing data.",
+  "scope": "Preprocessing and EDA only; no supervised prediction models or clustering algorithms trained.",
+  "limitations": [
+    "The article describes day-before-arrival snapshots, not verified creation-time inputs. Early-booking use is a simulation with residual temporal/semantic risk.",
+    "Source-wide basic diagnostics had already been inspected before this split. This is not a historically pristine unseen holdout.",
+    "Grouped random split estimates same-era performance; it is not a future-period or new-customer test.",
+    "Neither source booking IDs nor guest IDs exist, so related nonidentical bookings can still cross partitions.",
+    "Feature choices and transformations are initial configurations, not empirically best choices. Tune them inside training CV, then use validation and finally one final test evaluation."
+  ]
+}

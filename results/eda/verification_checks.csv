@@ -1,0 +1,9 @@
+check,result
+"classification_unscaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",PASS
+"classification_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",PASS
+"regression_unscaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",PASS
+"regression_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",PASS
+"clustering_scaled: finite matrices, saved reload, target independence, unseen categories, missing children, train median",PASS
+All admissible-input groups disjoint across train/validation/test,PASS
+Pipeline can be cloned and fitted inside a CV fold,PASS
+Original H2 SHA-256 unchanged after execution,PASS

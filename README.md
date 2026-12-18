@@ -2,6 +2,10 @@
 
 This project uses the City Hotel (H2) dataset to predict average daily rate (ADR), predict booking cancellations, and discover booking segments. It compares baseline and tuned models and includes a separate PCA/LDA study. Run the workflows from `main.py`.
 
+## Results for TA review
+
+See the [results summary](results/README.md) for the model comparisons, final metrics, and plots. The published results are a snapshot of the evaluation run. The program writes fresh runs to its local outputs directory.
+
 ## Set up and prepare the data
 
 From the repository root in PowerShell, using Python 3.14:
