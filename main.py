@@ -138,6 +138,21 @@ def configure_regression(parser):
     parser.set_defaults(handler=cli.dispatch)
 
 
+def configure_app(parser):
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Test every feature and artifact, then exit")
+    parser.set_defaults(handler=launch_app)
+
+
+def launch_app(args):
+    import run_app
+
+    options = ["--port", str(args.port)] + [flag for flag, on in (("--no-browser", args.no_browser), ("--check", args.check)) if on]
+    sys.argv = ["run_app.py", *options]
+    run_app.main()
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -151,6 +166,7 @@ def main(argv=None):
         ("regression", "Study and predict booking ADR", configure_regression),
         ("classification", "Study and predict booking cancellation", configure_classification),
         ("cluster", "Study and assign booking segments", configure_clustering),
+        ("app", "Open the web application", configure_app),
     ):
         task = tasks.add_parser(name, help=help_text)
         if argv[:1] == [name]:
