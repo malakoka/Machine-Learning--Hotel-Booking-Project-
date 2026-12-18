@@ -1,14 +1,12 @@
 # City Hotel Booking ML
 
-This project uses the City Hotel (H2) dataset to predict average daily rate (ADR), predict booking cancellations, and discover booking segments. It compares baseline and tuned models and includes a separate PCA/LDA study. Run the workflows from `main.py`.
+Use the City Hotel (H2) dataset to predict average daily rate (ADR) and cancellations, and to find booking segments. All workflows run through `main.py`.
 
-## Results for TA review
+[View the results, model comparisons, and plots](results/README.md)
 
-See the [results summary](results/README.md) for the model comparisons, final metrics, and plots. The published results are a snapshot of the evaluation run. The program writes fresh runs to its local outputs directory.
+## Setup
 
-## Set up and prepare the data
-
-From the repository root in PowerShell, using Python 3.14:
+Run from the repo root in PowerShell with Python 3.14.
 
 ```powershell
 py -3.14 -m venv .venv
@@ -17,46 +15,40 @@ $python = '.\.venv\Scripts\python.exe'
 New-Item -ItemType Directory -Force -Path data/raw | Out-Null
 ```
 
-Place the original H2 dataset at `data/raw/H2.csv`. If you need a copy, use the [H2 CSV mirror](https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv). The expected SHA-256 is `6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4`.
+Save the original H2 CSV as `data/raw/H2.csv`. Its SHA-256 is `6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4`. [Download H2.csv](https://raw.githubusercontent.com/afaq-ahmad/Hotel-booking-demand-Case-Study/master/H2.csv)
 
 ```powershell
 & $python main.py analyze
 & $python main.py --help
 ```
 
-Preparation reuses `artifacts/split/assignments.csv` and `metadata.json`. It creates the prepared train and validation data, the holdout, exploratory reports in `outputs/eda/`, and fitted preprocessing objects in `artifacts/preprocessing/`.
+`analyze` reuses the shared split in `artifacts/split/`. The dataset, trained models, and virtual environment stay local.
 
-## Run the experiments
+## Demo
 
-Use the project Python executable in these commands. The task guides show `python` on the assumption that the project environment is active.
-
-| Task | Commands and outputs |
-|---|---|
-| ADR prediction | `main.py regression train`, then `regression evaluate`. See [the regression guide](docs/regression.md) for the KNN supplement, CatBoost benchmark, and report locations. |
-| Cancellation prediction | Run the [classification sequence](docs/classification.md) to train, tune, freeze, evaluate, and register the predictor. |
-| PCA and LDA | `main.py classification pca-lda`. See [the PCA/LDA guide](docs/pca_lda.md). |
-| Clustering | Follow the [clustering sequence](docs/clustering_walkthrough.md) from the baseline and audit through comparison, stability, and final segmentation. |
-
-Use `python main.py <task> --help` to see the available commands and options.
-
-## Predict from a booking CSV
+Once the models are trained and the classifier is registered, run the example booking through all three predictors.
 
 ```powershell
-& $python main.py regression predict --input docs/adr_example.csv
-& $python main.py classification predict --input docs/adr_example.csv
-$finalRun = (Get-ChildItem artifacts/clustering/final -Directory -Filter 'run-*' | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
-& $python main.py cluster predict --run $finalRun --input docs/adr_example.csv --output tmp/segments.csv
+$booking = 'docs/adr_example.csv'
+& $python main.py regression compare
+& $python main.py regression predict --input $booking
+& $python main.py classification predict --input $booking
+
+$run = (Get-ChildItem artifacts/clustering/final -Directory -Filter 'run-*' |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
+& $python main.py cluster predict --run $run --input $booking --output tmp/ta-demo-segments.csv
+Get-Content tmp/ta-demo-segments.csv
 ```
 
-Run the training and artifact setup for each task first. The clustering example uses the newest `cluster fit` run.
+## Reproduce the experiments
 
-## How the repository is organized
+The task guides list the training and evaluation commands. Use the project environment for each run.
 
-- `src/data/` reads and validates H2. `src/features/` defines the booking inputs and leakage exclusions. `src/preprocessing/` prepares the shared data and provides reusable transformations.
-- `src/regression/`, `src/classification/`, and `src/clustering/` contain the experiments. `src/evaluation/` holds the ADR audit and evaluation. `src/inference/` loads models for ADR and cancellation predictions.
-- `data/` and `artifacts/` contain local inputs and generated objects. The shared split manifest is tracked for reproducibility. The raw and prepared datasets, fitted models, and reports generated in `outputs/` stay local.
-- Run tests with `& $python -m unittest discover -s tests -v`. Prepare the data and run `classification register` before running the saved-classifier tests.
+- [ADR regression](docs/regression.md)
+- [Cancellation classification](docs/classification.md)
+- [PCA and LDA](docs/pca_lda.md)
+- [Clustering](docs/clustering_walkthrough.md)
 
-Identical admitted input groups stay in the same partition. Supervised feature transformations are fit inside each training fold, and the test set is scored after model selection. The grouped random split estimates same-era performance. H2 does not verify the exact booking-time availability of every admitted field.
+After preparing the data and registering the fitted classifier, run the tests with `& $python -m unittest discover -s tests -v`.
 
 [GitHub repository](https://github.com/malakoka/Machine-Learning--Hotel-Booking-Project-)
