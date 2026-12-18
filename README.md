@@ -40,6 +40,20 @@ $run = (Get-ChildItem artifacts/clustering/final -Directory -Filter 'run-*' |
 Get-Content tmp/ta-demo-segments.csv
 ```
 
+## Application
+
+A local web application wraps every result (predictions, model comparison, tuning, clustering, PCA/LDA, leakage audit).
+Build the interface once, then start it from `main.py`:
+
+```powershell
+& $python -m pip install -r requirements-app.txt
+cd app\frontend; npm install; npm run build; cd ..\..
+& $python main.py app
+& $python main.py app --check
+```
+
+`--check` tests every feature before a demo. Setup details and how to extend it are in [docs/app.md](docs/app.md).
+
 ## Reproduce the experiments
 
 The task guides list the training and evaluation commands. Use the project environment for each run.
