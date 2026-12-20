@@ -219,8 +219,7 @@ def write_report(output, summary, profiles):
         "Fitted objects remain local under artifacts/clustering/ and are excluded from the submission ZIP.", "",
         "The clustering experiment reuses the team's shared data preparation and preprocessing. "
         "Kareem directed the clustering work and requested the wider review of the cluster count. "
-        "OpenAI Codex drafted the clustering implementation and audit, ran the experiments and tests, "
-        "and helped document and explain the results.", "",
+        "",
     ]
     (output / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
